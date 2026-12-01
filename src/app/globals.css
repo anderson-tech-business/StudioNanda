@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   TOKENS — identidade visual provisória (trocar aqui quando a marca chegar)
+   Cores em canais RGB para o Tailwind aplicar transparência (ex.: bg-bg/95).
+   Documentação: docs/DESIGN_SYSTEM.md
+   ========================================================================== */
+:root {
+  /* Marca — PROVISÓRIA: o studio não tem paleta pública (site/Instagram).
+     Nude + terracota, comum em studios de unhas e cílios. Trocar aqui
+     quando a Nanda enviar logo/cores (ver docs/DESIGN_SYSTEM.md). */
+  --color-primary: 192 120 90;        /* #C0785A terracota claro — destaques, ícones */
+  --color-primary-dark: 138 65 41;    /* #8A4129 terracota — botões, títulos, links */
+  --color-primary-deep: 110 50 31;    /* #6E321F hover do botão primário */
+  --color-primary-soft: 247 233 225;  /* #F7E9E1 fundos suaves, chips */
+  --color-blush: 242 201 181;         /* #F2C9B5 destaque sobre fundos escuros */
+
+  /* Superfícies e texto (claro) */
+  --color-bg: 252 248 245;            /* #FCF8F5 fundo da página */
+  --color-surface: 255 255 255;       /* #FFFFFF cartões */
+  --color-sunken: 246 239 234;        /* #F6EFEA áreas rebaixadas, hover de linha */
+  --color-text: 41 34 31;             /* #29221F texto principal */
+  --color-muted: 107 95 89;           /* #6B5F59 texto secundário (AA ≥ 4.5:1) */
+  --color-line: 238 225 216;          /* #EEE1D8 divisórias decorativas */
+  --color-field: 145 128 119;         /* #918077 borda de campos (≥ 3:1) */
+
+  /* Superfícies e texto (escuro: vídeos, fotos, seções noturnas) */
+  --color-night: 31 23 20;            /* #1F1714 camadas sobre fotos e vídeos */
+  --color-on-dark: 243 233 227;       /* #F3E9E3 texto corrido sobre escuro */
+  --color-on-dark-muted: 221 207 199; /* #DDCFC7 texto secundário sobre escuro */
+  --color-on-dark-subtle: 194 179 170;/* #C2B3AA legendas sobre escuro */
+
+  /* Semânticas */
+  --color-danger: 162 52 43;          /* #A2342B erros */
+  --color-danger-soft: 251 233 231;   /* #FBE9E7 fundo de alerta de erro */
+  --color-success: 45 90 62;          /* #2D5A3E confirmações */
+  --color-success-soft: 233 241 236;  /* #E9F1EC fundo de confirmação */
+  --color-gold: 142 98 34;            /* #8E6222 champanhe/dourado (claro) */
+  --color-gold-light: 232 196 140;    /* #E8C48C champanhe/dourado (escuro) */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+}
+
+/* Grão de filme bem leve sobre a página: tira o aspecto "digital chapado" */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.24 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cartão de vidro sobre fotos e vídeos */
+.glass {
+  background: rgb(var(--color-text) / 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+/* Títulos que recebem foco por programação (troca de passo) não mostram contorno */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--color-primary-dark));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-primary-dark text-white hover:bg-primary-deep;
+  }
+  .btn-outline {
+    @apply btn border border-primary-dark text-primary-dark hover:bg-primary-soft;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-primary-soft;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+  /* Botões sobre fundo escuro (vídeo, foto, seção noturna) */
+  .btn-light {
+    @apply btn bg-white text-primary-dark hover:bg-primary-soft;
+  }
+  .btn-outline-light {
+    @apply btn min-h-11 border border-white/50 text-white hover:bg-white/10;
+  }
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+  /* Tipografia */
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.2em];
+  }
+  .card {
+    @apply rounded-card border border-line bg-surface;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-ink;
+  }
+  .input {
+    @apply w-full rounded-xl border border-field bg-white px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-primary-dark focus:outline-none focus:ring-2 focus:ring-primary-soft;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  /* Título de seção: um só tamanho no site todo. Sobre escuro, some text-white */
+  .h-section {
+    @apply font-serif text-4xl font-semibold leading-tight text-primary-dark sm:text-5xl;
+  }
+}
+
+@media print {
+  body::after { display: none; }
+  @page { size: A4; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
